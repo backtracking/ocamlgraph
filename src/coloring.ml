@@ -97,7 +97,7 @@ module Mark(G : GM) = struct
     (* then, use dfs to color the nodes *)
     let rec dfs c v = match G.Mark.get v with
       | 1 | 2 as cv -> if cv <> c then raise NoColoring (* check for cycles *)
-      | _ -> G.Mark.set v c; G.iter_succ (dfs (1-c)) g v in
+      | _ -> G.Mark.set v c; G.iter_succ (dfs (3-c)) g v in
     let start v = match G.Mark.get v with 1 | 2 -> () | _ -> dfs 1 v in
     G.iter_vertex start g
 

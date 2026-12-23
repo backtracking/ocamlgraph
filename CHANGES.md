@@ -1,5 +1,6 @@
 
   - new example `words` to build and explore a word graph
+  - [Coloring]: fixed [two_color], which failed on any graph with an edge
 
 # 2.2.0 (April 11, 2025)
 
