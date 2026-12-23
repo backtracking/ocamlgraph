@@ -1,5 +1,7 @@
 
   - new example `words` to build and explore a word graph
+  - [Cycles.Johnson]: fixed missed cycles and non-elementary cycles,
+    caused by a vertex not being unblocked after finding a cycle
 
 # 2.2.0 (April 11, 2025)
 

@@ -401,7 +401,8 @@ end = struct
           then (f_cycle path; true)
           else (* keep looking *)
             let wi = find info w in
-            if not (wi.blocked || wi.visited) then circuit (w::path) w wi
+            if not (wi.blocked || wi.visited)
+            then circuit (w::path) w wi || cycle_found
             else cycle_found
         in
 
