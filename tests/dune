@@ -48,6 +48,11 @@
  (libraries graph)
  (modules test_149))
 
+(test
+ (name test_coloring)
+ (libraries graph)
+ (modules test_coloring))
+
 ;; Rules for the Bellman-Ford tests
 
 (rule
