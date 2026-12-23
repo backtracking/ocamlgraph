@@ -125,6 +125,19 @@ let () =
 
 let _ = pp_cycles "g3'" g3'
 
+(* From 1, the successor 0 closes a cycle but the successor 2 does not;
+   1 must still be unblocked so that 0 -> 2 -> 1 -> 0 is found. *)
+let g4 =
+  List.fold_left (fun g (s, d) -> GP.add_edge g s d) GP.empty
+    [ (0, 1);
+      (0, 2);
+      (1, 0);
+      (1, 2);
+      (2, 1);
+    ]
+
+let _ = pp_cycles "g4" g4
+
 let _ = pp_cycles "cycle_5" (fst (GPC.cycle 5))
 let _ = pp_cycles "cycle_10" (fst (GPC.cycle 10))
 
